@@ -16,7 +16,7 @@ app = Flask(__name__)
 app.secret_key = "momlabs-secret"
 
 # Database (local now, AWS RDS later)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:password@localhost/momlabs'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://admin:12345678@database-1.cul8akeggpvf.us-east-1.rds.amazonaws.com/momlabs'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
