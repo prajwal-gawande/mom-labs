@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile – MomLabs</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="center">
+
+<div class="box">
+  <h2>Complete Your Profile</h2>
+
+  <form method="POST">
+    <input type="text" name="name" placeholder="Full Name" value="{{ user.name or '' }}" required>
+    <input type="number" name="age" placeholder="Age" value="{{ user.age or '' }}" required>
+    <input type="email" name="email" placeholder="Email" value="{{ user.email or '' }}">
+    <button class="btn">Save Profile</button>
+  </form>
+</div>
+
+</body>
+</html>

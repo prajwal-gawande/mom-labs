@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart – MomLabs</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Mom<span>Labs</span></div>
+</header>
+
+<section class="cart">
+  <h2>Your Cart</h2>
+
+  {% if items %}
+    <ul>
+      {% for i in items %}
+        <li>Package ID: {{ i.package_id }}</li>
+      {% endfor %}
+    </ul>
+
+    <button class="btn">Proceed to Checkout</button>
+  {% else %}
+    <p>Your cart is empty</p>
+  {% endif %}
+</section>
+
+</body>
+</html>

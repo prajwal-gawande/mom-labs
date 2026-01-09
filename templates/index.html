@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MomLabs – Diagnostics Made Easy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Mom<span>Labs</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#packages">Packages</a>
+    <a href="#">Book Test</a>
+    <a href="/cart">Cart</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Trusted Diagnostic Tests at Your Doorstep</h1>
+  <p>Home collection • Lab visit • Digital reports</p>
+  <div class="hero-btns">
+    <a href="#packages" class="btn">View Packages</a>
+    <a href="#" class="btn-outline">Upload Prescription</a>
+  </div>
+</section>
+
+<section id="packages" class="packages">
+  <h2>Health Packages</h2>
+
+  <div class="package-grid">
+    {% for p in packages %}
+    <div class="card">
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description }}</p>
+      <h4>₹ {{ p.price }}</h4>
+      <a href="/add-to-cart/{{ p.id }}" class="btn">Add to Cart</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 MomLabs | Eco-Friendly Diagnostics</p>
+</footer>
+
+</body>
+</html>
